@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bantay Barangay | Report an Issue</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      min-height: 100vh;
+    }
+
+    body {
+      background: #e8ecf1;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-wrapper {
+      width: 100%;
+      max-width: 860px;
+      margin: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      max-height: calc(100vh - 3rem);
+    }
+
+    /* ── Header Bubble ── */
+    .portal-header {
+      background: #020353;
+      padding: 1.25rem 1.75rem;
+      text-align: center;
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 16px rgba(2, 3, 83, 0.25);
+      flex-shrink: 0;
+    }
+
+    .back-link-wrapper {
+      text-align: left;
+      margin-bottom: 0.5rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #f9f3e2;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.85rem;
+      background: rgba(255,255,255,0.12);
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateX(-2px);
+    }
+
+    .header-title-section { text-align: center; }
+
+    .portal-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: white;
+      margin-top: 0.25rem;
+    }
+
+    .header-sub {
+      font-size: 0.9rem;
+      color: #f9f3e2;
+      background: rgba(0,0,0,0.2);
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 30px;
+      margin-top: 0.4rem;
+      font-weight: 500;
+    }
+
+    /* ── Main Content Bubble ── */
+    .portal-container {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* ── Form Container (Scrollable) ── */
+    .form-container {
+      padding: 1.75rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .form-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .form-container::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    .form-container::-webkit-scrollbar-thumb {
+      background: #cbdcd5;
+      border-radius: 10px;
+    }
+
+    .form-container::-webkit-scrollbar-thumb:hover {
+      background: #b3c9be;
+    }
+
+    .issue-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-label {
+      font-weight: 700;
+      color: #020353;
+      font-size: 0.95rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #e2e8e6;
+      border-radius: 0.75rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      background: #fafbfa;
+      color: #1e2f29;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23020353' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1rem;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #020353;
+      box-shadow: 0 0 0 3px rgba(2, 3, 83, 0.15);
+      background: #ffffff;
+    }
+
+    select:hover { border-color: #020353; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #e2e8e6;
+      border-radius: 0.75rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      background: #fafbfa;
+      color: #1e2f29;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: #020353;
+      box-shadow: 0 0 0 3px rgba(2, 3, 83, 0.15);
+      background: #ffffff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .helper-text {
+      font-size: 0.75rem;
+      color: #6b7a85;
+      margin-top: 0.25rem;
+    }
+
+    /* ── Confidential Note ── */
+    .confidential-note {
+      background: #f0f0f7;
+      border-left: 4px solid #020353;
+      padding: 0.8rem 1rem;
+      border-radius: 0.6rem;
+      font-size: 0.85rem;
+      color: #020353;
+      margin: 0.25rem 0;
+    }
+
+    .confidential-note small {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ── Upload Zone ── */
+    .upload-zone {
+      border: 2px dashed #d0dcd5;
+      border-radius: 0.75rem;
+      background: #fafbfa;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: #020353;
+      background: #f7f7fc;
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .upload-main-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #020353;
+      margin-bottom: 0.3rem;
+    }
+
+    .upload-or {
+      font-size: 0.8rem;
+      color: #6b7a85;
+      margin: 0.3rem 0;
+    }
+
+    .upload-browse-btn {
+      display: inline-block;
+      background: #020353;
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      pointer-events: none;
+      user-select: none;
+      margin-bottom: 0.4rem;
+    }
+
+    .upload-browse-btn:hover {
+      background: #03046a;
+    }
+
+    .upload-sub-text {
+      font-size: 0.75rem;
+      color: #6b7a85;
+      margin-top: 0.3rem;
+    }
+
+    .upload-preview {
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      padding: 0.6rem 1rem;
+      background: #f0f0f7;
+      border-radius: 0.6rem;
+      border: 1px solid #d0d8e8;
+    }
+
+    .upload-preview.visible { display: flex; }
+
+    .preview-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 0.4rem;
+      border: 1px solid #cbdcd5;
+      flex-shrink: 0;
+    }
+
+    .preview-info {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .preview-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #020353;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-size { font-size: 0.75rem; color: #6b7a85; }
+
+    .preview-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: #c53030;
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.3rem;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .preview-remove:hover { background: #fee2e2; }
+
+    /* ── Buttons ── */
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      padding: 0 0 0.25rem 0;
+    }
+
+    .btn-submit {
+      background: #020353;
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      font-family: inherit;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .btn-submit:hover {
+      background: #03046a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(2, 3, 83, 0.25);
+    }
+
+    .btn-submit:active { transform: translateY(1px); }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1.5px solid #020353;
+      padding: 0.7rem 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #020353;
+      text-decoration: none;
+      display: inline-block;
+      font-family: inherit;
+      text-align: center;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .btn-cancel:hover {
+      background: #f0f0f7;
+      border-color: #020353;
+      color: #020353;
+    }
+
+    /* ── Footer ── */
+    .portal-footer {
+      background: #f8f9fc;
+      padding: 0.9rem 1.75rem;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.8rem;
+      color: #4a5568;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      background: #e8ecf6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 0.7rem;
+      color: #020353;
+    }
+
+    .emergency-note { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+    @media (max-width: 640px) {
+      body { padding: 0; }
+      .main-wrapper {
+        margin: 0;
+        max-height: 100vh;
+        gap: 0;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      .portal-header { 
+        padding: 1rem; 
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .form-container { padding: 1.25rem; }
+      .portal-header h2 { font-size: 1.25rem; }
+      .portal-footer { padding: 0.8rem 1rem; flex-direction: column; text-align: center; }
+      .form-actions { flex-direction: column; align-items: stretch; }
+      .btn-submit, .btn-cancel { text-align: center; justify-content: center; width: 100%; }
+      select { font-size: 0.9rem; padding: 0.7rem 0.9rem; }
+      .portal-container {
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .portal-header { padding: 0.75rem; }
+      .portal-header h2 { font-size: 1rem; }
+      .header-sub { font-size: 0.75rem; padding: 0.15rem 0.8rem; }
+      .form-container { padding: 1rem; }
+      .portal-footer { font-size: 0.7rem; padding: 0.6rem 0.75rem; }
+    }
+
+    input:focus-visible, textarea:focus-visible, select:focus-visible,
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid #020353;
+      outline-offset: 2px;
+    }
+
+    /* ── Validation ── */
+    .field-error {
+      border-color: #e53e3e !important;
+      box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.12) !important;
+      background: #fff8f8 !important;
+    }
+
+    .error-msg {
+      color: #c53030;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .error-msg::before { content: "⚠"; }
+
+    .success-toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #020353;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 0.8rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-left: 4px solid #f4b942;
+    }
+
+    .char-counter {
+      font-size: 0.73rem;
+      color: #6b7a85;
+      text-align: right;
+      margin-top: 0.15rem;
+      transition: color 0.2s;
+    }
+    .char-counter.warn { color: #d97706; font-weight: 500; }
+    .char-counter.danger { color: #c53030; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+
+  <!-- Header Bubble -->
+  <div class="portal-header">
+    <div class="back-link-wrapper">
+      <a href="homepage.php" class="back-link">← Go Back / Bumalik</a>
+    </div>
+    <div class="header-title-section">
+      <h2>REPORT AN ISSUE ABOUT THE BARANGAY / MAG-ULAT NG ISYU SA BARANGAY</h2>
+      <div class="header-sub">Fill out the form below to submit a barangay issue report. / Punan ang form sa ibaba upang magsumite ng ulat tungkol sa isyu sa barangay.</div>
+    </div>
+  </div>
+
+  <!-- Main Content Bubble -->
+  <div class="portal-container">
+    <div class="form-container">
+      <form id="barangayIssueForm" class="issue-form" enctype="multipart/form-data" novalidate>
+
+        <input type="hidden" name="report_type" value="Barangay Issue">
+
+        <div class="form-group">
+          <div class="form-label">TYPE OF ISSUE / URI NG ISYU:</div>
+          <select id="issue_level" name="issue_level" required>
+            <option value="">-- Select Priority Level / Piliin ang Antas ng Priyoridad --</option>
+            <option value="normal">Normal - Minor, non-urgent concern / Karaniwan - Maliit, hindi urhenteng alalahanin</option>
+            <option value="medium">Medium - Needs attention soon / Katamtaman - Nangangailangan ng pansin sa lalong madaling panahon</option>
+            <option value="critical">Critical - Urgent, requires immediate action / Kritikal - Urhente, nangangailangan ng agarang aksyon</option>
+          </select>
+          <div class="helper-text">Select the urgency level of the issue. / Piliin ang antas ng urgensya ng isyu.</div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">DESCRIPTION / PAGLALARAWAN:</div>
+          <textarea id="description" name="description" rows="5" placeholder="Ilarawan ang isyu nang detalyado... (Describe the issue in detail)"></textarea>
+          <div class="helper-text">Include dates, times, and other relevant details. / Isama ang petsa, oras, at iba pang mahalagang detalye.</div>
+          <div class="char-counter" id="desc-counter">0 / 800</div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">LOCATION OF ISSUE / LOKASYON NG ISYU:</div>
+          <input type="text" id="location" name="location" placeholder="hal. Malapit sa barangay hall, Rizal St. (e.g. Near the barangay hall, Rizal St.)">
+          <div class="helper-text">Provide a specific location to help barangay officials respond. / Magbigay ng tiyak na lokasyon upang matulungan ang mga opisyal ng barangay na tumugon.</div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">ATTACH PHOTO (optional) / MAGLAKIP NG LITRATO (opsyonal):</div>
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,application/pdf">
+            <span class="upload-icon">📎</span>
+            <div class="upload-main-text">I-drag &amp; i-drop ang file dito / Drag &amp; drop file here</div>
+            <div class="upload-or">o / or</div>
+            <div class="upload-browse-btn">Maghanap ng File / Browse File</div>
+            <div class="upload-sub-text">JPG, PNG, PDF · Max 10MB</div>
+          </div>
+
+          <div class="upload-preview" id="uploadPreview">
+            <img class="preview-thumb" id="previewThumb" src="" alt="preview">
+            <div class="preview-info">
+              <div class="preview-name" id="previewName"></div>
+              <div class="preview-size" id="previewSize"></div>
+            </div>
+            <button type="button" class="preview-remove" id="previewRemove">✕</button>
+          </div>
+
+          <div class="helper-text">Upload a supporting photo (JPG, PNG, PDF) — max 10MB, if applicable. / Mag-upload ng sumusuportang larawan — max 10MB, kung naaangkop.</div>
+        </div>
+
+        <div class="confidential-note">
+          <small>
+           Note: This report is confidential and will be handled with discretion by barangay officials. / Paunawa: Ang ulat na ito ay kumpidensyal at hahawakan nang may pag-iingat ng mga opisyal ng barangay.
+          </small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Submit Report / Isumite ang Ulat</button>
+          <a href="homepage.php" class="btn-cancel">Cancel / Kanselahin</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="portal-footer">
+      <div class="emergency-note">
+        <span>📞 Barangay Hotline: (02) 1234 5678</span>
+      </div>
+      <div class="badge">Confidential Reporting · Data Privacy Compliant / Ligtas na Pag-uulat · Alinsunod sa Privacy ng Datos</div>
+      <div>Serbisyong Tapat, Barangay Sambayan</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showError(fieldId, message) {
+  const field = document.getElementById(fieldId) || document.getElementById('uploadZone');
+  field.classList.add('field-error');
+  let errEl = field.parentElement.querySelector('.error-msg');
+  if (!errEl) {
+    errEl = document.createElement('div');
+    errEl.className = 'error-msg';
+    field.insertAdjacentElement('afterend', errEl);
+  }
+  errEl.textContent = message;
+}
+
+function clearError(fieldId) {
+  const field = document.getElementById(fieldId) || document.getElementById('uploadZone');
+  field.classList.remove('field-error');
+  const errEl = field.parentElement.querySelector('.error-msg');
+  if (errEl) errEl.remove();
+}
+
+function showToast(message) {
+  const existing = document.querySelector('.success-toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.className = 'success-toast';
+  toast.innerHTML = '' + message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+const descField = document.getElementById('description');
+const descCounter = document.getElementById('desc-counter');
+const MAX_CHARS = 800;
+
+descField.addEventListener('input', () => {
+  const len = descField.value.length;
+  descCounter.textContent = len + ' / ' + MAX_CHARS;
+  if (len > MAX_CHARS * 0.85) descCounter.className = 'char-counter warn';
+  else if (len >= MAX_CHARS) descCounter.className = 'char-counter danger';
+  else descCounter.className = 'char-counter';
+});
+
+function validateLocation(val) {
+  if (!val) return null;
+  val = val.trim();
+  if (val.length < 5) return 'Location must be at least 5 characters. / Ang lokasyon ay dapat hindi bababa sa 5 karakter.';
+  if (!/[a-zA-Z]/.test(val)) return 'Please enter a valid address. / Mangyaring maglagay ng wastong address.';
+  return null;
+}
+
+const photoInput = document.getElementById('photo');
+const uploadPreview = document.getElementById('uploadPreview');
+const previewThumb = document.getElementById('previewThumb');
+const previewName  = document.getElementById('previewName');
+const previewSize  = document.getElementById('previewSize');
+const previewRemove = document.getElementById('previewRemove');
+
+photoInput.addEventListener('change', () => {
+  if (photoInput.files && photoInput.files[0]) {
+    const file = photoInput.files[0];
+    previewName.textContent = file.name;
+    previewSize.textContent = (file.size / 1024).toFixed(1) + ' KB';
+    if (file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = e => { previewThumb.src = e.target.result; previewThumb.style.display = 'block'; };
+      reader.readAsDataURL(file);
+    } else {
+      previewThumb.style.display = 'none';
+    }
+    uploadPreview.classList.add('visible');
+  }
+});
+
+previewRemove.addEventListener('click', () => {
+  photoInput.value = '';
+  uploadPreview.classList.remove('visible');
+});
+
+document.getElementById('barangayIssueForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  let isValid = true;
+
+  const issueLevel = document.getElementById('issue_level');
+  if (!issueLevel.value) { showError('issue_level', 'Please select priority. / Pakiusap, piliin ang priyoridad.'); isValid = false; }
+  else clearError('issue_level');
+
+  const desc = descField.value.trim();
+  if (!desc || desc.length < 20) { showError('description', 'Description must be at least 20 characters. / Ang paglalarawan ay dapat hindi bababa sa 20 karakter.'); isValid = false; }
+  else clearError('description');
+
+  const locError = validateLocation(document.getElementById('location').value.trim());
+  if (locError) { showError('location', locError); isValid = false; }
+  else clearError('location');
+
+  if (!isValid) return;
+
+  showToast('Report successfully submitted!');
+
+const formData = new FormData(this);
+setTimeout(() => {
+  fetch('submit_report.php', {
+    method: 'POST',
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      setTimeout(() => {
+        window.location.href = 'homepage.php';
+      }, 1000);
+    } else {
+      alert('Error: ' + data.message);
+    }
+  })
+  .catch(() => alert('Submission failed. Please try again.'));
+}, 1500);
+
+});
+</script>
+</body>
+</html>

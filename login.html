@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bantay Barangay | Login</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      background: transparent;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .login-container {
+      width: 100%;
+      height: 100vh;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 1.2rem;
+      border: 1px solid #e6e9ef;
+    }
+
+    .login-header {
+      background: #ffffff;
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid #eef2f7;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .login-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .login-logo img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .login-header h1 {
+      color: #0b2b4a;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .login-header p {
+      color: #6a7b8e;
+      margin-top: 0.1rem;
+      font-size: 0.75rem;
+    }
+
+    .header-divider {
+      width: 48px;
+      height: 3px;
+      background: #d4a137;
+      border-radius: 2px;
+      margin: 0.7rem auto 0;
+    }
+
+    .btn-back {
+      position: absolute;
+      top: 0.9rem; right: 0.9rem;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #f0f4fe;
+      border: none; color: #0b2b4a;
+      font-size: 0.95rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      text-decoration: none; line-height: 1;
+    }
+    .btn-back:hover { background: #eef3fc; }
+
+    .login-form {
+      padding: 1.25rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .form-fields { display: flex; flex-direction: column; gap: 0.55rem; }
+
+    .form-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      color: #0b2b4a;
+      margin-bottom: 0.25rem;
+      font-size: 0.8rem;
+    }
+    .form-group label svg { flex-shrink: 0; opacity: 0.75; }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border: 1.5px solid #e6e9ef;
+      border-radius: 0.7rem;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+      background: #fafbfc;
+      font-family: inherit;
+      color: #1f2a3e;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #d4a137;
+      box-shadow: 0 0 0 3px rgba(212,161,55,0.18);
+      background: #fff;
+    }
+
+    .password-wrapper { position: relative; display: flex; align-items: center; }
+    .password-wrapper input { padding-right: 2.5rem; }
+    .toggle-password {
+      position: absolute; right: 0.75rem;
+      background: none; border: none; cursor: pointer;
+      padding: 0.1rem; display: flex; align-items: center;
+      color: #6a7b8e;
+    }
+    .toggle-password:hover { color: #0b2b4a; }
+
+    /* CAPTCHA */
+    .captcha-row {
+      display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem;
+    }
+    .captcha-row img {
+      border-radius: 0.6rem; border: 1.5px solid #e6e9ef;
+      flex-shrink: 0; display: block; width: 130px; height: 42px;
+    }
+    .captcha-refresh {
+      background: #fafbfc; border: 1.5px solid #e6e9ef;
+      border-radius: 0.6rem; width: 42px; height: 42px;
+      cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #0b2b4a;
+      transition: background 0.15s, transform 0.15s; font-family: inherit;
+    }
+    .captcha-refresh:hover { background: #f0f4fe; }
+    .captcha-refresh:active { transform: rotate(180deg); }
+    input#captchaInput,
+    input#captchaInput.captcha-input {
+      text-transform: uppercase !important;
+      letter-spacing: 2px !important;
+      font-weight: 700 !important;
+      background: #fafbfc !important;
+      border: 1.5px solid #d4a137 !important;
+      color: #1f2a3e !important;
+      display: block !important;
+      width: 100% !important;
+      padding: 0.55rem 0.85rem !important;
+      border-radius: 0.7rem !important;
+      font-size: 0.88rem !important;
+      font-family: inherit !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    input#captchaInput::placeholder {
+      color: #6a7b8e !important;
+      font-weight: 400 !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      opacity: 1 !important;
+    }
+
+    /* honeypot */
+    .hp-field {
+      position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;
+    }
+
+    .bottom-section { flex-shrink: 0; margin-top: 0.5rem; }
+
+    .btn-login {
+      width: 100%;
+      background: #0b2b4a; color: white; border: none;
+      padding: 0.65rem; font-size: 0.93rem; font-weight: 600;
+      border-radius: 0.75rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+      transition: all 0.2s; font-family: inherit; margin-top: 0.5rem;
+    }
+    .btn-login:hover { background: #123c63; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(11,43,74,0.2); }
+    .btn-login:active { transform: translateY(1px); }
+    .btn-login:disabled { background: #9aa7b5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .login-options {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 0.45rem 0 0.15rem; font-size: 0.8rem;
+    }
+    .login-options label { display: flex; align-items: center; gap: 5px; color: #4a5b72; cursor: pointer; }
+    .login-options input[type="checkbox"] { width: auto; margin: 0; accent-color: #d4a137; }
+    .login-options a { color: #0b2b4a; text-decoration: none; font-weight: 600; }
+    .login-options a:hover { color: #d4a137; text-decoration: underline; }
+
+    .register-container {
+      text-align: center; margin-top: 0.3rem;
+      font-size: 0.8rem; color: #4a5b72;
+    }
+    .register-container a { color: #0b2b4a; text-decoration: none; font-weight: 600; }
+    .register-container a:hover { color: #d4a137; text-decoration: underline; }
+
+    /* STATUS OVERLAY */
+    .status-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(11,43,74,0.45); z-index: 999;
+      align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .status-overlay.active { display: flex; }
+
+    .status-card {
+      background: white; border-radius: 1.2rem;
+      padding: 2rem 1.75rem; max-width: 340px; width: 100%;
+      text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .status-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .status-icon.pending  { background: #fef7e8; }
+    .status-icon.rejected { background: #fdecec; }
+    .status-icon.error    { background: #fdecec; }
+
+    .ring-pending {
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 4px solid #d4a137; border-top-color: transparent;
+      animation: spin 1.2s linear infinite; position: absolute;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .status-icon.pending { position: relative; }
+
+    .status-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .status-title.pending  { color: #0b2b4a; }
+    .status-title.rejected { color: #8b1c1c; }
+    .status-title.error    { color: #8b1c1c; }
+
+    .status-msg { font-size: 0.84rem; line-height: 1.6; margin-bottom: 1.25rem; color: #4a5b72; }
+
+    .status-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      padding: 3px 12px; border-radius: 2rem; margin-bottom: 1rem; letter-spacing: 0.5px;
+    }
+    .status-badge.pending  { background: #fef7e8; color: #8a6d1f; border: 1.5px solid #d4a137; }
+    .status-badge.rejected { background: #fdecec; color: #8b1c1c; border: 1.5px solid #e24b4a; }
+
+    .btn-close-status {
+      background: #0b2b4a; color: white; border: none;
+      padding: 0.7rem 1.75rem; border-radius: 0.75rem;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      font-family: inherit; transition: background 0.2s;
+    }
+    .btn-close-status:hover { background: #123c63; }
+    .btn-close-status.rejected-btn { background: #e24b4a; }
+    .btn-close-status.rejected-btn:hover { background: #c03333; }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-header">
+      <a href="#" class="btn-back" title="Close" onclick="handleClose(); return false;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </a>
+      <div class="login-logo">
+        <img src="pics/brgy.jpg" alt="Barangay Logo">
+        <h1>Bantay Barangay</h1>
+        <p>Citizen Services Portal</p>
+        <div class="header-divider"></div>
+      </div>
+    </div>
+
+    <div class="login-form">
+      <div class="form-fields">
+
+        <div class="form-group">
+          <label>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Username
+          </label>
+          <input type="text" id="username" placeholder="Enter your username" autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Password
+          </label>
+          <div class="password-wrapper">
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="toggle-password" onclick="togglePassword()">
+              <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.5" fill="currentColor"/></svg>
+            Enter the code shown below
+          </label>
+          <div class="captcha-row">
+            <img id="captchaImg" src="captcha.php" alt="Captcha code">
+            <button type="button" class="captcha-refresh" onclick="refreshCaptcha()" title="Refresh code">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+          </div>
+          <input type="text" id="captchaInput" class="captcha-input" placeholder="Type the code here" autocomplete="off" maxlength="6">
+        </div>
+
+      </div>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" autocomplete="off" tabindex="-1">
+      </div>
+
+      <div class="bottom-section">
+        <button class="btn-login" id="loginBtn" onclick="handleLogin()">
+          <span id="loginBtnText">Login</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <div class="login-options">
+          <label><input type="checkbox" id="rememberMe"> Remember Me</label>
+          <a href="forgot-password.html" target="_top">Forgot Password?</a>
+        </div>
+
+        <div class="register-container">
+          Don't have an account? <a href="registration.html" target="_top">Register here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS OVERLAY -->
+  <div class="status-overlay" id="statusOverlay">
+    <div class="status-card" id="statusCard"></div>
+  </div>
+
+  <script>
+    function handleClose() {
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.closeLoginModal === 'function') {
+          window.parent.closeLoginModal();
+        } else {
+          window.location.href = 'index.html';
+        }
+      } catch (e) {
+        window.location.href = 'index.html';
+      }
+    }
+
+    fetch('login_session.php')
+      .then(r => r.json())
+      .then(d => { if (d.loggedIn) window.top.location.href = 'homepage.php'; })
+      .catch(() => {});
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('bb_remember');
+      if (saved) {
+        document.getElementById('username').value = saved;
+        document.getElementById('rememberMe').checked = true;
+      }
+    });
+
+    function togglePassword() {
+      const inp = document.getElementById('password');
+      const eye = document.getElementById('eyeIcon');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      eye.innerHTML = inp.type === 'password'
+        ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+        : '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 4.22-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    }
+
+    function refreshCaptcha() {
+      document.getElementById('captchaImg').src = 'captcha.php?t=' + Date.now();
+      document.getElementById('captchaInput').value = '';
+    }
+
+    const formLoadTime = Date.now();
+
+    ['username','password','captchaInput'].forEach(id => {
+      document.getElementById(id).addEventListener('keypress', e => {
+        if (e.key === 'Enter') handleLogin();
+      });
+    });
+
+    function showStatus(type) {
+      const card = document.getElementById('statusCard');
+      if (type === 'pending') {
+        card.innerHTML = `
+          <div class="status-icon pending">
+            <div class="ring-pending"></div>
+            <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="18" stroke="#d4a137" stroke-width="3"/>
+              <line x1="22" y1="12" x2="22" y2="22" stroke="#d4a137" stroke-width="3" stroke-linecap="round"/>
+              <line x1="22" y1="22" x2="29" y2="27" stroke="#d4a137" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="status-badge pending">UNDER REVIEW</span>
+          <div class="status-title pending">Account Under Review</div>
+          <div class="status-msg">Your account is still being verified by the barangay admin.<br><br>Please wait for approval before logging in. This usually takes 1–2 business days.</div>
+          <button class="btn-close-status" onclick="closeStatus()">Got it</button>`;
+      } else if (type === 'rejected') {
+        card.innerHTML = `
+          <div class="status-icon rejected">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#e24b4a" stroke-width="3"/><line x1="14" y1="14" x2="30" y2="30" stroke="#e24b4a" stroke-width="3.5" stroke-linecap="round"/><line x1="30" y1="14" x2="14" y2="30" stroke="#e24b4a" stroke-width="3.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="status-badge rejected">ACCESS DENIED</span>
+          <div class="status-title rejected">Account Not Approved</div>
+          <div class="status-msg">Your registration has been reviewed and was not approved.<br><br>If you believe this is a mistake, please visit the barangay hall or contact the administrator.</div>
+          <button class="btn-close-status rejected-btn" onclick="closeStatus()">Close</button>`;
+      } else if (type === 'invalid') {
+        card.innerHTML = `
+          <div class="status-icon error">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#e24b4a" stroke-width="3"/><line x1="22" y1="13" x2="22" y2="26" stroke="#e24b4a" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="31" r="2" fill="#e24b4a"/></svg>
+          </div>
+          <span class="status-badge rejected">LOGIN FAILED</span>
+          <div class="status-title error">Invalid Credentials</div>
+          <div class="status-msg">The username or password you entered is incorrect.<br>Please check and try again.</div>
+          <button class="btn-close-status rejected-btn" onclick="closeStatus()">Try Again</button>`;
+      } else if (type === 'captcha') {
+        card.innerHTML = `
+          <div class="status-icon pending">
+            <div class="ring-pending"></div>
+            <svg width="40" height="40" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#d4a137" stroke-width="3"/><line x1="22" y1="12" x2="22" y2="22" stroke="#d4a137" stroke-width="3" stroke-linecap="round"/><line x1="22" y1="22" x2="29" y2="27" stroke="#d4a137" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <span class="status-badge pending">CAPTCHA FAILED</span>
+          <div class="status-title pending">Verification Failed</div>
+          <div class="status-msg">The code you entered did not match.<br><br>Please try again with the new code shown below.</div>
+          <button class="btn-close-status" onclick="closeStatus(); refreshCaptcha();">Try Again</button>`;
+      } else if (type === 'bot') {
+        card.innerHTML = `
+          <div class="status-icon error">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#e24b4a" stroke-width="3"/><line x1="22" y1="13" x2="22" y2="26" stroke="#e24b4a" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="31" r="2" fill="#e24b4a"/></svg>
+          </div>
+          <span class="status-badge rejected">SUBMISSION TOO FAST</span>
+          <div class="status-title error">Please Try Again</div>
+          <div class="status-msg">Your submission was sent too quickly. Please wait a moment and try again.</div>
+          <button class="btn-close-status rejected-btn" onclick="closeStatus(); refreshCaptcha();">Try Again</button>`;
+      }
+      document.getElementById('statusOverlay').classList.add('active');
+    }
+
+    function closeStatus() {
+      document.getElementById('statusOverlay').classList.remove('active');
+    }
+
+    function handleLogin() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const remember = document.getElementById('rememberMe').checked;
+      const captcha  = document.getElementById('captchaInput').value.trim();
+      const honeypot = document.getElementById('website').value;
+      const btn = document.getElementById('loginBtn');
+      const btnText = document.getElementById('loginBtnText');
+
+      if (honeypot !== '') { showStatus('bot'); return; }
+      const elapsedMs = Date.now() - formLoadTime;
+      if (elapsedMs < 1500) { showStatus('bot'); return; }
+      if (!username || !password) { showStatus('invalid'); return; }
+      if (!captcha) { showStatus('captcha'); return; }
+
+      btn.disabled = true;
+      btnText.textContent = 'Logging in...';
+
+      const body = `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}&captcha=${encodeURIComponent(captcha)}&elapsed=${encodeURIComponent(elapsedMs)}&website=${encodeURIComponent(honeypot)}`;
+
+      fetch('login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body
+      })
+      .then(r => r.json())
+      .then(data => {
+        btn.disabled = false;
+        btnText.textContent = 'Login';
+        if (remember) { localStorage.setItem('bb_remember', username); } else { localStorage.removeItem('bb_remember'); }
+        if (data.success) { window.top.location.href = 'homepage.php'; }
+        else if (data.status === 'pending')  { showStatus('pending'); }
+        else if (data.status === 'rejected') { showStatus('rejected'); }
+        else if (data.status === 'captcha')  { showStatus('captcha'); }
+        else if (data.status === 'bot')      { showStatus('bot'); }
+        else { showStatus('invalid'); refreshCaptcha(); }
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btnText.textContent = 'Login';
+        showStatus('invalid');
+      });
+    }
+  </script>
+</body>
+</html>

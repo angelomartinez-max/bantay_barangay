@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bantay Barangay | Resident Registration</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(145deg, #eef2f7 0%, #dce6ef 100%);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portal-container {
+      max-width: 650px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 50px -10px rgba(11,43,74,0.18), 0 4px 12px rgba(0,0,0,0.04);
+      overflow: hidden;
+      animation: fadeSlideUp 0.4s ease-out;
+    }
+
+    /* ── HEADER ── */
+    .portal-header {
+      background: #ffffff;
+      padding: 1.75rem 1.5rem 1.4rem;
+      text-align: center;
+      border-bottom: 1px solid #eef2f7;
+      position: relative;
+    }
+
+    .header-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .header-logo-wrap img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .portal-header h1 {
+      color: #0b2b4a;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .portal-header p {
+      color: #6a7b8e;
+      font-size: 0.78rem;
+      margin-top: 0.05rem;
+    }
+
+    .header-divider {
+      width: 48px;
+      height: 3px;
+      background: #d4a137;
+      border-radius: 2px;
+      margin: 0.55rem auto 0;
+    }
+
+    .btn-close-top {
+      position: absolute;
+      top: 0.9rem; right: 0.9rem;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #f0f4fe;
+      border: none; color: #0b2b4a;
+      font-size: 0.95rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      text-decoration: none; line-height: 1;
+    }
+    .btn-close-top:hover { background: #e2e9f8; }
+
+    /* ── FORM CONTAINER ── */
+    .form-container { padding: 2rem 2.25rem 1.75rem; }
+
+    .info-form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    /* ── SECTION TITLES ── */
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0b2b4a;
+      padding-bottom: 0.4rem;
+      border-bottom: 1.5px solid #e6edf5;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    /* ── FORM ROWS & GROUPS ── */
+    .form-row { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .form-group { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-group-full { width: 100%; display: flex; flex-direction: column; gap: 0.35rem; }
+
+    .form-label {
+      font-weight: 600;
+      color: #0b2b4a;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .form-label svg { opacity: 0.7; flex-shrink: 0; }
+    .form-label span { font-weight: 400; color: #6a7b8e; font-size: 0.72rem; font-style: italic; }
+
+    /* ── INPUTS ── */
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border: 1.5px solid #e6e9ef;
+      border-radius: 0.7rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+      background: #fafbfc;
+      color: #1f2a3e;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #d4a137;
+      box-shadow: 0 0 0 3px rgba(212,161,55,0.18);
+      background: #fff;
+    }
+    input::placeholder { color: #94a3b8; }
+
+    /* ── PASSWORD ── */
+    .password-wrapper { position: relative; display: flex; align-items: center; }
+    .password-wrapper input { padding-right: 4rem; }
+    #togglePwd { display: none; }
+    .password-toggle-label {
+      position: absolute; right: 0.9rem;
+      font-size: 0.72rem; font-weight: 700;
+      color: #0b2b4a; cursor: pointer;
+      user-select: none; letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .password-toggle-label:hover { color: #d4a137; }
+    .password-toggle-label .hide-text { display: none; }
+    .password-toggle-label .show-text { display: inline; }
+    #togglePwd:checked ~ .password-toggle-label .hide-text { display: inline; }
+    #togglePwd:checked ~ .password-toggle-label .show-text { display: none; }
+    #togglePwd:not(:checked) ~ #password { -webkit-text-security: disc; text-security: disc; }
+
+    /* ── SELECT ── */
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236a7b8e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      background-size: 1rem;
+    }
+
+    /* ── FILE DROPBOX ── */
+    .dropbox-container {
+      position: relative; width: 100%;
+      padding: 1.25rem;
+      background: #fafbfc;
+      border: 1.5px dashed #cdd6e0;
+      border-radius: 0.9rem;
+      text-align: center;
+      transition: all 0.2s;
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+    }
+    .dropbox-container:hover { border-color: #d4a137; background: #fffcf5; }
+    .dropbox-icon { margin-bottom: 0.1rem; }
+    .dropbox-or { font-size: 0.75rem; color: #94a3b8; margin: 0.05rem 0; }
+    .dropbox-browse-btn {
+      background: #0b2b4a; color: white; border: none;
+      padding: 0.5rem 1.3rem; font-size: 0.8rem; font-weight: 600;
+      border-radius: 3rem; cursor: pointer; font-family: inherit;
+      transition: background 0.2s; pointer-events: none;
+    }
+    .dropbox-container:hover .dropbox-browse-btn { background: #123c63; }
+    .dropbox-container input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .dropbox-title { font-size: 0.85rem; font-weight: 600; color: #0b2b4a; }
+    .dropbox-sub { font-size: 0.72rem; color: #94a3b8; margin-top: 0.15rem; }
+
+    /* ── CAPTCHA ── */
+    .captcha-box { display: flex; align-items: center; gap: 0.65rem; }
+    .captcha-display {
+      flex-shrink: 0; border: 1.5px solid #e6e9ef;
+      border-radius: 0.7rem; width: 150px; height: 50px;
+      object-fit: cover; background: #fafbfc; display: block;
+    }
+    .captcha-refresh-btn {
+      flex-shrink: 0; width: 44px; height: 44px;
+      border: none; border-radius: 0.7rem;
+      background: #0b2b4a; color: white;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .captcha-refresh-btn:hover { background: #123c63; }
+    .captcha-refresh-btn:active svg { transform: rotate(180deg); }
+    .captcha-refresh-btn svg { transition: transform 0.3s; }
+    #captcha_input { text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+
+    /* ── VALIDATION ── */
+    input.field-invalid, select.field-invalid { border-color: #f87171 !important; background: #fff5f5 !important; }
+    .field-error { font-size: 0.72rem; color: #dc2626; font-weight: 600; margin-top: 0.15rem; display: none; align-items: center; gap: 0.3rem; }
+    .field-error.show { display: flex; }
+
+    /* ── FILE PREVIEW ── */
+    .file-preview-card {
+      display: none; align-items: center; gap: 0.85rem;
+      background: #f8fafc; border: 1.5px solid #e6e9ef;
+      border-radius: 0.8rem; padding: 0.65rem 0.9rem;
+      margin-top: 0.6rem; text-align: left;
+    }
+    .file-preview-card.show { display: flex; }
+    .file-preview-thumb {
+      width: 40px; height: 40px; border-radius: 0.5rem;
+      object-fit: cover; background: #e6edf5; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .file-preview-info { flex: 1; min-width: 0; }
+    .file-preview-name { font-size: 0.82rem; font-weight: 600; color: #0b2b4a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-preview-size { font-size: 0.72rem; color: #6a7b8e; margin-top: 0.05rem; }
+    .file-preview-remove {
+      background: none; border: none; cursor: pointer;
+      color: #dc2626; font-size: 1rem; font-weight: 700;
+      padding: 0.25rem; line-height: 1; flex-shrink: 0;
+      border-radius: 50%; transition: background 0.15s;
+    }
+    .file-preview-remove:hover { background: #fee2e2; }
+
+    /* ── HELPER & NOTES ── */
+    .helper-text { font-size: 0.72rem; color: #94a3b8; margin-top: 0.1rem; }
+
+    .confidential-note {
+      background: #fef9ec;
+      border: 1px solid #fde68a;
+      border-left: 3px solid #d4a137;
+      padding: 0.75rem 1rem;
+      border-radius: 0.7rem;
+      font-size: 0.76rem;
+      color: #78580f;
+      line-height: 1.5;
+    }
+
+    .form-message.error {
+      background: #fee2e2; color: #dc2626;
+      border-left: 3px solid #dc2626;
+      padding: 0.75rem 1rem; border-radius: 0.7rem;
+      font-size: 0.82rem; font-weight: 600;
+    }
+
+    /* ── BUTTONS ── */
+    .form-actions { margin-top: 0.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .btn-submit {
+      background: #0b2b4a; color: white; border: none;
+      padding: 0.72rem 2rem; font-size: 0.95rem; font-weight: 600;
+      border-radius: 0.75rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+      transition: all 0.2s; font-family: inherit; width: 100%;
+    }
+    .btn-submit:hover { background: #123c63; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(11,43,74,0.2); }
+    .btn-submit:active { transform: translateY(1px); }
+
+    .btn-back {
+      background: transparent;
+      border: 1.5px solid #cdd6e0;
+      padding: 0.65rem 1.8rem;
+      font-size: 0.88rem; font-weight: 500;
+      border-radius: 0.75rem; cursor: pointer;
+      color: #4a5b72; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+      font-family: inherit; text-align: center; width: 100%;
+      transition: all 0.2s;
+    }
+    .btn-back:hover { background: #f0f4f8; border-color: #b0bcc8; color: #0b2b4a; }
+
+    /* ── FOOTER ── */
+    .portal-footer {
+      background: #f8fafc;
+      padding: 1rem 2rem;
+      text-align: center;
+      border-top: 1px solid #e6edf5;
+      font-size: 0.76rem;
+      color: #6a7b8e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .badge {
+      background: #eef3fb; padding: 0.2rem 0.8rem;
+      border-radius: 30px; font-weight: 600;
+      font-size: 0.68rem; color: #0b2b4a;
+    }
+
+    /* ── STATUS OVERLAY ── */
+    .status-overlay { display: none; position: fixed; inset: 0; background: rgba(11,43,74,0.45); z-index: 999; align-items: center; justify-content: center; padding: 1.5rem; }
+    .status-overlay.active { display: flex; }
+    .status-card { background: white; border-radius: 1.4rem; padding: 2.25rem 1.75rem; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.2); animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+    @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .status-icon { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+    .status-icon.pending { background: #fef7e8; position: relative; }
+    .status-icon.rejected { background: #fdecec; }
+    .status-icon.error { background: #fdecec; }
+    .ring-pending { width: 80px; height: 80px; border-radius: 50%; border: 4px solid #d4a137; border-top-color: transparent; animation: spin 1.2s linear infinite; position: absolute; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .status-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .status-title.pending { color: #0b2b4a; }
+    .status-title.rejected { color: #8b1c1c; }
+    .status-title.error { color: #8b1c1c; }
+    .status-msg { font-size: 0.84rem; line-height: 1.6; margin-bottom: 1.25rem; color: #4a5b72; }
+    .status-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 12px; border-radius: 2rem; margin-bottom: 1rem; letter-spacing: 0.5px; }
+    .status-badge.pending { background: #fef7e8; color: #8a6d1f; border: 1.5px solid #d4a137; }
+    .status-badge.rejected { background: #fdecec; color: #8b1c1c; border: 1.5px solid #e24b4a; }
+    .btn-close-status { background: #0b2b4a; color: white; border: none; padding: 0.65rem 1.75rem; border-radius: 0.75rem; font-size: 0.88rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+    .btn-close-status:hover { background: #123c63; }
+    .btn-close-status.rejected-btn { background: #e24b4a; }
+    .btn-close-status.rejected-btn:hover { background: #c03333; }
+    .clock-svg { width: 40px; height: 40px; }
+
+    /* ── HONEYPOT ── */
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.5rem; }
+      .form-container { padding: 1.5rem; }
+      .form-row { flex-direction: column; gap: 1.25rem; }
+      .form-group { min-width: 100%; }
+      .portal-footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="portal-container">
+
+  <!-- HEADER -->
+  <div class="portal-header">
+    <a href="index.html" class="btn-close-top" title="Back to frontpage">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </a>
+    <div class="header-logo-wrap">
+      <img src="pics/brgy.jpg" alt="Barangay Logo">
+      <h1>Bantay Barangay</h1>
+      <p>New Resident Registration &amp; Identity Verification</p>
+      <div class="header-divider"></div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-container">
+    <div id="errorBanner" class="form-message error" style="display:none; margin-bottom: 1.25rem;"></div>
+
+    <form action="register.php" method="POST" enctype="multipart/form-data" class="info-form" novalidate>
+
+      <!-- SECTION: Account -->
+      <div class="section-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Account Security
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="username">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Username <span>/ Pangalan ng User</span>
+          </label>
+          <input type="text" id="username" name="username" placeholder="Create username" minlength="4" required />
+          <div class="field-error" id="usernameError">⚠️ <span>Required. Minimum 4 characters.</span></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Password <span>/ Password</span>
+          </label>
+          <div class="password-wrapper">
+            <input type="checkbox" id="togglePwd" />
+            <input type="text" id="password" name="password" placeholder="Create password" minlength="6" required />
+            <label for="togglePwd" class="password-toggle-label">
+              <span class="show-text">SHOW</span>
+              <span class="hide-text">HIDE</span>
+            </label>
+          </div>
+          <div class="field-error" id="passwordError">⚠️ <span>Required. Minimum 6 characters.</span></div>
+        </div>
+      </div>
+
+      <!-- SECTION: Profile -->
+      <div class="section-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Resident Profile Information
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           FULL NAME — Updated validation
+           Rules:
+           • Format strictly:  Last Name, First Name [Middle Name] [Suffix]
+           • Letters, spaces, hyphens only (no numbers / symbols)
+           • Filipino chars supported (ñ, À-ÿ)
+           • Suffix allowed: Jr., Sr., II, III, IV, V  (optional, end only)
+           • Examples that pass:
+               dela Cruz, Juan Reyes
+               De La Cruz, Anne-Marie Garcia Jr.
+               Ñoño, José María Sr.
+               Santos, Maria Clara III
+      ════════════════════════════════════════════════════════════ -->
+      <div class="form-group-full">
+        <label class="form-label" for="name">
+          Full Name <span>/ Buong Pangalan</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="e.g., dela Cruz, Juan Reyes  or  Santos, Maria Clara Jr."
+          required
+        />
+        <div class="helper-text">
+          Format: <strong>Last Name, First Name Middle Name</strong> — halimbawa: <em>dela Cruz, Juan Reyes</em> o <em>Santos, Maria Clara Jr.</em><br>
+          Tanging mga letra, espasyo, at gitling (hyphen) lang ang pinapayagan. Pwede ang suffix: Jr., Sr., II, III, IV.
+        </div>
+        <div class="field-error" id="nameError">
+          ⚠️ <span>Invalid format. Gamitin ang: Apelyido, Pangalan Gitnang Pangalan (hal. dela Cruz, Juan Reyes Jr.) — mga letra at gitling lang, walang espesyal na karakter.</span>
+        </div>
+      </div>
+
+      <div class="form-group-full">
+        <label class="form-label" for="address">
+          Address <span>/ Tirahan</span>
+        </label>
+        <input type="text" id="address" name="address" placeholder="House No., Street, Barangay, City"
+               pattern="^(?=.{10,})(?=.*\d)(?=.*,)[A-Za-z0-9À-ÿñÑ.,\-#\/\s]+$"
+               title="Address must include a house/lot number and comma-separated parts"
+               required />
+        <div class="helper-text">Your primary physical residency location within the regional jurisdiction.</div>
+        <div class="field-error" id="addressError">⚠️ <span>Required. Must include a house/lot number, e.g. "123 Rizal St., Brgy. San Jose, Quezon City"</span></div>
+      </div>
+
+      <div class="form-group-full">
+        <label class="form-label" for="phone">
+          Phone Number <span>/ Numero ng Telepono</span>
+        </label>
+        <input type="tel" id="phone" name="phone" placeholder="e.g., 09123456789"
+               pattern="^09\d{9}$"
+               title="Phone number must be in format 09XXXXXXXXX (11 digits)"
+               required />
+        <div class="field-error" id="phoneError">⚠️ <span>Required. Format must be 09XXXXXXXXX (11 digits)</span></div>
+      </div>
+
+      <div class="form-group-full">
+        <label class="form-label" for="email">
+          Email Address <span>/ Email</span>
+        </label>
+        <input type="email" id="email" name="email" placeholder="e.g., juan@gmail.com"
+               pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
+               title="Enter a valid email address"
+               required />
+        <div class="helper-text">Siguraduhing tama at aktibo.</div>
+        <div class="field-error" id="emailError">⚠️ <span>Required. Enter a valid email address (e.g., juan@gmail.com)</span></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="age">
+            Age <span>/ Edad</span>
+          </label>
+          <input type="number" id="age" name="age" min="13" max="120" step="1" placeholder="Enter age" required />
+          <div class="helper-text">Minimum age to register is 13 years old.</div>
+          <div class="field-error" id="ageError">⚠️ <span>You must be at least 13 years old (max 120).</span></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gender">
+            Gender <span>/ Kasarian</span>
+          </label>
+          <select id="gender" name="gender" required>
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+            <option value="prefer_not">Prefer not to say</option>
+          </select>
+          <div class="field-error" id="genderError">⚠️ <span>Required. Please select your gender.</span></div>
+        </div>
+      </div>
+
+      <!-- SECTION: ID Upload -->
+      <div class="section-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Identity Verification
+      </div>
+
+      <div class="form-group-full">
+        <label class="form-label">
+          Valid ID with Address <span>/ Patunay ng Identidad</span>
+        </label>
+        <div class="dropbox-container" id="dropboxContainer">
+          <svg class="dropbox-icon" width="36" height="36" viewBox="0 0 24 24" fill="none">
+            <path d="M7 18a4.5 4.5 0 0 1-1.6-8.7A6 6 0 0 1 17.3 8 4.5 4.5 0 0 1 17 18H7Z" stroke="#6a7b8e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 12v6M9 15l3-3 3 3" stroke="#6a7b8e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="dropbox-title">Drag and Drop or Click to Browse</div>
+          <div class="dropbox-or">o / or</div>
+          <button type="button" class="dropbox-browse-btn">Browse File</button>
+          <div class="dropbox-sub">National ID, Passport, or Driver's License with address (JPG, PNG, PDF · Max 10MB)</div>
+          <input type="file" id="verification_id" name="verification_id" accept="image/*,.pdf" required />
+        </div>
+        <div class="field-error" id="fileError">⚠️ <span></span></div>
+        <div class="file-preview-card" id="filePreviewCard">
+          <div class="file-preview-thumb" id="filePreviewThumb"></div>
+          <div class="file-preview-info">
+            <div class="file-preview-name" id="filePreviewName"></div>
+            <div class="file-preview-size" id="filePreviewSize"></div>
+          </div>
+          <button type="button" class="file-preview-remove" id="filePreviewRemove" aria-label="Remove file">✕</button>
+        </div>
+      </div>
+
+      <!-- SECTION: Security Check -->
+      <div class="section-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Security Check
+      </div>
+
+      <div class="form-group-full">
+        <label class="form-label" for="captcha_input">
+          Enter the code shown below <span>/ Patunay na Tao</span>
+        </label>
+        <div class="captcha-box">
+          <img id="captchaImage" class="captcha-display" src="captcha.php" alt="CAPTCHA code" width="150" height="50" />
+          <button type="button" class="captcha-refresh-btn" id="captchaRefresh" title="Refresh code" aria-label="Refresh CAPTCHA">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 3v5h-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <input type="text" id="captcha_input" name="captcha_input" placeholder="Type the code here" autocomplete="off" required style="margin-top: 0.4rem;" />
+        <div class="field-error" id="captchaError">⚠️ <span>Incorrect code. Please try again.</span></div>
+      </div>
+
+      <div class="confidential-note">
+        🔒 All submitted files are securely isolated and processed through the Super Admin compliance verification workflow. Your digital privacy is fully protected under institutional guidelines.
+      </div>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" autocomplete="off" tabindex="-1">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          Submit Registration Details
+        </button>
+        <a href="index.html" class="btn-back">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Cancel &amp; Return to Frontpage
+        </a>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- STATUS OVERLAY -->
+  <div class="status-overlay" id="statusOverlay">
+    <div class="status-card" id="statusCard"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="portal-footer">
+    <div>📞 Emergency Hotline: 911</div>
+    <div class="badge">🔒 Confidential · Data Privacy Compliant</div>
+    <div>Serbisyong Tapat, Barangay Sambayan</div>
+  </div>
+
+</div>
+
+<script>
+  // ── ERROR BANNER ────────────────────────────────────────────────────────────
+  const params = new URLSearchParams(window.location.search);
+  const error  = params.get('error');
+  const banner = document.getElementById('errorBanner');
+
+  const errorMessages = {
+    missing_fields:     'Please fill out all required fields. / Pakikumpleto ang lahat ng required fields.',
+    invalid_name:       'Invalid name format. Use: Last Name, First Name Middle Name (letters and hyphens only).',
+    invalid_address:    'Invalid address. Must be at least 8 characters, letters/numbers/punctuation only.',
+    invalid_age:        'Invalid age. You must be at least 13 years old and at most 120.',
+    invalid_phone:      'Invalid phone number. Use format: 09XXXXXXXXX (11 digits).',
+    invalid_email:      'Invalid email address. Please enter a valid email (e.g., juan@gmail.com).',
+    email_taken:        'This email is already registered. Please use a different email address.',
+    invalid_file:       'Invalid file type. Only JPG, PNG, or PDF are allowed.',
+    file_too_large:     'File is too large. Maximum size is 10MB.',
+    upload_failed:      'File upload failed. Please try again.',
+    no_file:            'Please upload a valid ID for verification.',
+    username_taken:     'Username is already taken. Please choose another one.',
+    duplicate_resident: 'This resident (same name and address) is already registered. / Ang residente na may parehong pangalan at tirahan ay rehistrado na.',
+    db_error:           'Something went wrong. Please try again later.'
+  };
+
+  if (error === 'invalid_captcha') {
+    showStatus('captcha');
+  } else if (error === 'underage') {
+    showStatus('underage');
+  } else if (error === 'bot') {
+    showStatus('bot');
+  } else if (error && errorMessages[error]) {
+    banner.textContent = errorMessages[error];
+    banner.style.display = 'block';
+  }
+
+  // ── NAME VALIDATION (JS) ────────────────────────────────────────────────────
+  //
+  //  Pattern breakdown:
+  //
+  //  ^
+  //  [A-Za-zÀ-ÿñÑ][A-Za-zÀ-ÿñÑ\s\-]*   ← Last Name
+  //                                          • must start with a letter
+  //                                          • letters, spaces, hyphens allowed
+  //                                          • covers: dela Cruz, De La Cruz, Ñoño, etc.
+  //  ,\s+                                 ← comma + one-or-more spaces
+  //  [A-Za-zÀ-ÿñÑ][A-Za-zÀ-ÿñÑ\s\-]*   ← First Name + optional Middle Name
+  //                                          • same rules as Last Name
+  //  (\s+(Jr\.|Sr\.|II|III|IV|V))?        ← optional suffix at the very end
+  //  $
+  //
+  //  Passes:  dela Cruz, Juan Reyes
+  //           De La Cruz, Anne-Marie Garcia Jr.
+  //           Ñoño, José María Sr.
+  //           Santos, Maria Clara III
+  //  Fails:   Juan Cruz          (no comma)
+  //           Cruz, Juan123      (number)
+  //           Cruz, Juan @ Maria (symbol)
+  //           ,Juan Cruz         (no last name)
+  //
+  const NAME_REGEX = /^[A-Za-zÀ-ÿñÑ][A-Za-zÀ-ÿñÑ\s\-]*,\s+[A-Za-zÀ-ÿñÑ][A-Za-zÀ-ÿñÑ\s\-]*(\s+(Jr\.|Sr\.|II|III|IV|V))?$/;
+
+  function validateName(value) {
+    const trimmed = value.trim();
+    if (!trimmed) return false;
+    return NAME_REGEX.test(trimmed);
+  }
+
+  // ── GENERIC FIELD VALIDATION ────────────────────────────────────────────────
+  function attachValidation(inputId, errorId, customValidator) {
+    const input = document.getElementById(inputId);
+    const errEl = document.getElementById(errorId);
+
+    function check(showEmptyAsInvalid) {
+      const val = input.value.trim();
+
+      // Empty field
+      if (val === '') {
+        if (showEmptyAsInvalid) {
+          input.classList.add('field-invalid');
+          errEl.classList.add('show');
+        } else {
+          input.classList.remove('field-invalid');
+          errEl.classList.remove('show');
+        }
+        return !showEmptyAsInvalid;
+      }
+
+      // Custom validator takes priority (used for name field)
+      const valid = customValidator ? customValidator(val) : input.checkValidity();
+
+      if (!valid) {
+        input.classList.add('field-invalid');
+        errEl.classList.add('show');
+        return false;
+      } else {
+        input.classList.remove('field-invalid');
+        errEl.classList.remove('show');
+        return true;
+      }
+    }
+
+    input.addEventListener('blur',  () => check(false));
+    input.addEventListener('input', () => { if (input.classList.contains('field-invalid')) check(false); });
+    return check;
+  }
+
+  const checkUsername = attachValidation('username', 'usernameError');
+  const checkPassword = attachValidation('password', 'passwordError');
+  const checkName     = attachValidation('name',     'nameError',    validateName); // ← custom
+  const checkAddress  = attachValidation('address',  'addressError');
+  const checkPhone    = attachValidation('phone',    'phoneError');
+  const checkEmail    = attachValidation('email',    'emailError');
+  const checkAge      = attachValidation('age',      'ageError');
+  const checkGender   = attachValidation('gender',   'genderError');
+
+  // ── FILE HANDLING ───────────────────────────────────────────────────────────
+  const fileInput     = document.getElementById('verification_id');
+  const fileErrorEl   = document.getElementById('fileError');
+  const fileErrorText = fileErrorEl.querySelector('span');
+  const previewCard   = document.getElementById('filePreviewCard');
+  const previewThumb  = document.getElementById('filePreviewThumb');
+  const previewName   = document.getElementById('filePreviewName');
+  const previewSize   = document.getElementById('filePreviewSize');
+  const previewRemove = document.getElementById('filePreviewRemove');
+
+  const ALLOWED_TYPES  = ['image/jpeg','image/jpg','image/png','application/pdf'];
+  const MAX_SIZE_BYTES = 10 * 1024 * 1024;
+
+  function formatFileSize(bytes) {
+    if (bytes < 1024)        return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+  function showFileError(msg) {
+    fileErrorText.textContent = msg;
+    fileErrorEl.classList.add('show');
+    previewCard.classList.remove('show');
+  }
+  function clearFileError() { fileErrorEl.classList.remove('show'); }
+  function clearFile() {
+    fileInput.value = '';
+    previewCard.classList.remove('show');
+    previewThumb.style.backgroundImage = '';
+    previewThumb.textContent = '';
+    clearFileError();
+  }
+
+  fileInput.addEventListener('change', () => {
+    clearFileError();
+    if (!fileInput.files.length) { previewCard.classList.remove('show'); return; }
+    const file = fileInput.files[0];
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      showFileError('Invalid file type. Only JPG, PNG, or PDF are allowed.');
+      fileInput.value = '';
+      return;
+    }
+    if (file.size > MAX_SIZE_BYTES) {
+      showFileError('File is too large. Maximum size is 10MB.');
+      fileInput.value = '';
+      return;
+    }
+    previewName.textContent = file.name;
+    previewSize.textContent = formatFileSize(file.size);
+    if (file.type === 'application/pdf') {
+      previewThumb.style.backgroundImage = '';
+      previewThumb.textContent = '📄';
+    } else {
+      const r = new FileReader();
+      r.onload = e => {
+        previewThumb.textContent = '';
+        previewThumb.style.backgroundImage   = `url('${e.target.result}')`;
+        previewThumb.style.backgroundSize    = 'cover';
+        previewThumb.style.backgroundPosition = 'center';
+      };
+      r.readAsDataURL(file);
+    }
+    previewCard.classList.add('show');
+  });
+  previewRemove.addEventListener('click', clearFile);
+
+  // ── CAPTCHA ─────────────────────────────────────────────────────────────────
+  const captchaImage   = document.getElementById('captchaImage');
+  const captchaInput   = document.getElementById('captcha_input');
+  const captchaError   = document.getElementById('captchaError');
+  const captchaRefresh = document.getElementById('captchaRefresh');
+
+  function refreshCaptcha() {
+    captchaImage.src = 'captcha.php?t=' + Date.now();
+    captchaInput.value = '';
+    captchaInput.classList.remove('field-invalid');
+    captchaError.classList.remove('show');
+  }
+  captchaRefresh.addEventListener('click', refreshCaptcha);
+
+  function checkCaptcha(showEmptyAsInvalid) {
+    if (captchaInput.value.trim() === '') {
+      if (showEmptyAsInvalid) {
+        captchaInput.classList.add('field-invalid');
+        captchaError.classList.add('show');
+      }
+      return !showEmptyAsInvalid;
+    }
+    captchaInput.classList.remove('field-invalid');
+    captchaError.classList.remove('show');
+    return true;
+  }
+  captchaInput.addEventListener('input', () => {
+    if (captchaInput.classList.contains('field-invalid')) checkCaptcha(true);
+  });
+
+  // ── STATUS OVERLAY ──────────────────────────────────────────────────────────
+  function showStatus(type) {
+    const card = document.getElementById('statusCard');
+    if (type === 'captcha') {
+      card.innerHTML = `
+        <div class="status-icon pending">
+          <div class="ring-pending"></div>
+          <svg class="clock-svg" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="18" stroke="#d4a137" stroke-width="3"/>
+            <line x1="22" y1="12" x2="22" y2="22" stroke="#d4a137" stroke-width="3" stroke-linecap="round"/>
+            <line x1="22" y1="22" x2="29" y2="27" stroke="#d4a137" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="status-badge pending">⚠️ CAPTCHA FAILED</span>
+        <div class="status-title pending">Verification Failed</div>
+        <div class="status-msg">The code you entered did not match.<br><br>Please try again with the new code shown below.</div>
+        <button class="btn-close-status" onclick="closeStatus(); refreshCaptcha();">Try Again</button>`;
+    } else if (type === 'underage') {
+      card.innerHTML = `
+        <div class="status-icon rejected">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="18" stroke="#e24b4a" stroke-width="3"/>
+            <line x1="22" y1="13" x2="22" y2="26" stroke="#e24b4a" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="22" cy="31" r="2" fill="#e24b4a"/>
+          </svg>
+        </div>
+        <span class="status-badge rejected">🔒 AGE RESTRICTED</span>
+        <div class="status-title rejected">Registration Not Allowed</div>
+        <div class="status-msg">You must be at least 13 years old to register.<br><br>Kailangan ka ng kasamang nasa hustong gulang (parent/guardian) kung gusto mong magsumite ng report.</div>
+        <button class="btn-close-status rejected-btn" onclick="closeStatus()">Close</button>`;
+    } else if (type === 'bot') {
+      card.innerHTML = `
+        <div class="status-icon rejected">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="18" stroke="#e24b4a" stroke-width="3"/>
+            <line x1="22" y1="13" x2="22" y2="26" stroke="#e24b4a" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="22" cy="31" r="2" fill="#e24b4a"/>
+          </svg>
+        </div>
+        <span class="status-badge rejected">⚠️ SUBMISSION TOO FAST</span>
+        <div class="status-title rejected">Please Try Again</div>
+        <div class="status-msg">Your submission was sent too quickly. Please wait a moment and try again.</div>
+        <button class="btn-close-status rejected-btn" onclick="closeStatus(); refreshCaptcha();">Try Again</button>`;
+    }
+    document.getElementById('statusOverlay').classList.add('active');
+  }
+  function closeStatus() { document.getElementById('statusOverlay').classList.remove('active'); }
+
+  // ── FORM SUBMIT ─────────────────────────────────────────────────────────────
+  const formLoadTime = Date.now();
+  const form = document.querySelector('.info-form');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Bot checks
+    if (document.getElementById('website').value !== '') { showStatus('bot'); return; }
+    const elapsedMs = Date.now() - formLoadTime;
+    if (elapsedMs < 1500) { showStatus('bot'); return; }
+
+    // Field validation
+    const validUsername = checkUsername(true);
+    const validPassword = checkPassword(true);
+    const validName     = checkName(true);
+    const validAddress  = checkAddress(true);
+    const validPhone    = checkPhone(true);
+    const validEmail    = checkEmail(true);
+    const validAge      = checkAge(true);
+    const validGender   = checkGender(true);
+    const validCaptcha  = checkCaptcha(true);
+
+    let validFile = true;
+    if (!fileInput.files.length) {
+      showFileError('Please upload a valid ID for verification.');
+      validFile = false;
+    }
+
+    // Underage check
+    const ageVal = parseInt(document.getElementById('age').value, 10);
+    if (validAge && !isNaN(ageVal) && ageVal < 13) { showStatus('underage'); return; }
+
+    const allValid = validUsername && validPassword && validName && validAddress &&
+                     validPhone && validEmail && validAge && validGender && validFile && validCaptcha;
+
+    if (allValid) {
+      let elapsedField = form.querySelector('input[name="elapsed"]');
+      if (!elapsedField) {
+        elapsedField = document.createElement('input');
+        elapsedField.type = 'hidden';
+        elapsedField.name = 'elapsed';
+        form.appendChild(elapsedField);
+      }
+      elapsedField.value = elapsedMs;
+      form.submit();
+    } else if (!validCaptcha && validUsername && validPassword && validName &&
+               validAddress && validPhone && validEmail && validAge && validGender && validFile) {
+      showStatus('captcha');
+    } else {
+      if (!validCaptcha) refreshCaptcha();
+      const firstInvalid = form.querySelector('.field-invalid');
+      if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+</script>
+
+</body>
+</html>
